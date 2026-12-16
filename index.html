@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novacare | Drug Distribution. As it should be.</title>
+<meta name="description" content="Novacare is a dedicated institutional pharmaceutical distributor serving 1000+ private hospitals across 13 cities in India since 1991.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c4000b;
+    --red-dark: #9e0008;
+    --blue: #0b4f9c;
+    --blue-soft: #4286c2;
+    --navy: #17233a;
+    --slate: #383e4c;
+    --ink: #1c2433;
+    --muted: #5b6577;
+    --line: #e3e8ef;
+    --bg: #ffffff;
+    --bg-alt: #f4f7fb;
+    --radius: 14px;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--red);
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--red); }
+  h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; margin: 14px 0 16px; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 640px; }
+  section { padding: 96px 0; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+  .nav img { height: 60px; width: auto; }
+  .nav ul { display: flex; gap: 32px; list-style: none; font-weight: 600; font-size: 15px; color: var(--slate); }
+  .nav ul a:hover { color: var(--blue); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    border: 0; cursor: pointer; font-family: inherit;
+  }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 24px -10px rgba(224,38,43,.7); }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--navy); border: 1.5px solid #c9d3e0; }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+  .nav .btn { padding: 11px 20px; font-size: 14px; }
+  .menu-toggle { display: none; background: none; border: 0; font-size: 26px; color: var(--navy); cursor: pointer; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden; padding: 88px 0 110px;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #d9e9f8 0%, rgba(217,233,248,0) 60%),
+      linear-gradient(180deg, #fbfdff 0%, #f1f6fc 100%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; margin: 18px 0 22px; }
+  .hero h1 .accent { color: var(--red); }
+  .hero p.lead { margin-bottom: 34px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-trust { display: flex; gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .hero-trust div { font-size: 14px; color: var(--muted); }
+  .hero-trust strong { display: block; font-size: 26px; color: var(--navy); font-weight: 800; letter-spacing: -0.02em; }
+  .hero-visual { position: relative; }
+  .hero-visual .photo {
+    border-radius: 22px; overflow: hidden; aspect-ratio: 4/3.4;
+    box-shadow: 0 40px 80px -30px rgba(23,35,58,.45);
+  }
+  .hero-visual .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .float-card {
+    position: absolute; background: #fff; border-radius: 16px; padding: 16px 20px;
+    box-shadow: 0 20px 40px -18px rgba(23,35,58,.35); display: flex; align-items: center; gap: 14px;
+  }
+  .float-card .ico {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none;
+  }
+  .float-card b { display: block; color: var(--navy); font-size: 15px; }
+  .float-card span { font-size: 13px; color: var(--muted); }
+  .fc-1 { left: -36px; bottom: 44px; }
+  .fc-1 .ico { background: #fdecec; color: var(--red); }
+  .fc-2 { right: -24px; top: 34px; }
+  .fc-2 .ico { background: #e6f0fa; color: var(--blue); }
+
+  /* Stats band */
+  .stats { background: var(--navy); color: #fff; padding: 64px 0; position: relative; overflow: hidden; }
+  .stats::after {
+    content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(66,134,194,.35), transparent 70%);
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; z-index: 1; }
+  .stat { padding: 8px 28px; border-left: 1px solid rgba(255,255,255,.12); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat .num { font-size: clamp(36px, 4vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .stat .num sup { color: #ff6b6f; font-size: .5em; vertical-align: top; margin-left: 2px; }
+  .stat p { color: #b8c4d6; font-size: 15px; margin-top: 10px; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .about-photo { position: relative; }
+  .about-photo img { border-radius: 22px; aspect-ratio: 4/4.6; object-fit: cover; width: 100%; }
+  .about-photo .badge {
+    position: absolute; right: -22px; bottom: 36px; background: var(--red); color: #fff;
+    border-radius: 18px; padding: 22px 26px; box-shadow: 0 24px 48px -20px rgba(224,38,43,.7);
+  }
+  .about-photo .badge b { font-size: 40px; display: block; line-height: 1; font-weight: 800; }
+  .about-photo .badge span { font-size: 13px; opacity: .9; }
+  .checklist { list-style: none; margin-top: 28px; display: grid; gap: 16px; }
+  .checklist li { display: flex; gap: 14px; align-items: flex-start; }
+  .checklist .tick {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e6f0fa; color: var(--blue);
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .checklist b { color: var(--navy); }
+  .checklist p { color: var(--muted); font-size: 15px; }
+
+  /* Benefits */
+  .benefits { background: var(--bg-alt); }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .section-head .lead { margin: 0 auto; }
+  .benefit-feature {
+    background: linear-gradient(135deg, var(--blue) 0%, #0d4c88 100%); color: #fff;
+    border-radius: 20px; padding: 40px 44px; display: flex; gap: 28px; align-items: center; margin-bottom: 24px;
+  }
+  .benefit-feature h3 { color: #fff; font-size: 26px; margin-bottom: 6px; }
+  .benefit-feature p { color: #d6e6f6; }
+  .benefit-feature .big { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; flex: none; }
+  .benefit-feature .big small { font-size: 18px; font-weight: 600; display: block; letter-spacing: 0; color: #bcd6ef; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(23,35,58,.35); border-color: #cfdceb; }
+  .card .ico {
+    width: 52px; height: 52px; border-radius: 14px; background: #e6f0fa; color: var(--blue);
+    display: grid; place-items: center; margin-bottom: 20px;
+  }
+  .card.red .ico { background: #fdecec; color: var(--red); }
+  .card h3 { font-size: 19px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* Infrastructure */
+  .infra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .infra-photos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; position: sticky; top: 110px; }
+  .infra-photos img { border-radius: 18px; width: 100%; height: 440px; object-fit: cover; }
+  .infra-photos .tall { margin-top: 48px; }
+  .infra-list { display: grid; gap: 4px; margin-top: 28px; }
+  .infra-item { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .infra-item:last-child { border-bottom: 0; }
+  .infra-item .n { font-size: 14px; font-weight: 800; color: var(--red); min-width: 28px; padding-top: 3px; }
+  .infra-item h3 { font-size: 18px; margin-bottom: 4px; }
+  .infra-item p { color: var(--muted); font-size: 15px; }
+  .pill-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .pill { background: var(--bg-alt); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--slate); }
+  .pill b { color: var(--blue); }
+
+  /* Presence */
+  .presence { background: var(--navy); color: #fff; }
+  .presence h2 { color: #fff; }
+  .presence .lead { color: #b8c4d6; }
+  .presence .eyebrow { color: #ff6b6f; }
+  .presence .eyebrow::before { background: #ff6b6f; }
+  .presence-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .presence-kpis { display: flex; gap: 40px; margin: 28px 0 32px; }
+  .presence-kpis div b { display: block; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .presence-kpis div span { color: #b8c4d6; font-size: 14px; }
+
+  .map { position: relative; width: 100%; max-width: 600px; aspect-ratio: 464 / 500; margin: 0 auto; }
+  .map img { width: 100%; height: 100%; filter: drop-shadow(0 30px 60px rgba(0,0,0,.35)); }
+  .city { position: absolute; transform: translate(-50%, -50%); width: 0; height: 0; z-index: 1; }
+  .city i {
+    position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--blue-soft);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .city i::after {
+    content: ""; position: absolute; inset: -9px; border-radius: 50%;
+    border: 2px solid rgba(66,134,194,.6); animation: ping 2.6s ease-out infinite;
+  }
+  .city.hq i { background: var(--red); border-color: #fff; width: 16px; height: 16px; left: -8px; top: -8px; }
+  .city.hq i::after { border-color: rgba(255,107,111,.7); }
+  .city b {
+    position: absolute; top: -10px; white-space: nowrap; font-size: 12.5px; font-weight: 700; color: #e6edf7;
+    text-shadow: 0 1px 6px rgba(15,24,40,.9); transition: color .2s ease;
+  }
+  .city b.r { left: 11px; }
+  .city b.l { right: 11px; }
+  .city b em { font-style: normal; font-size: 10px; color: #ff6b6f; letter-spacing: .08em; margin-left: 2px; }
+  .city.on { z-index: 2; }
+  .city.on i { transform: scale(1.35); background: var(--red); border-color: #fff; }
+  .city.on b { color: #fff; }
+  .map.dim .city:not(.on) { opacity: .35; }
+  .city { transition: opacity .2s ease; }
+  @keyframes ping { 0% { transform: scale(.4); opacity: 1; } 80%, 100% { transform: scale(1.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .city i::after { animation: none; display: none; } }
+
+  .regions { display: grid; gap: 10px; }
+  .region {
+    display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 16px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px 18px;
+    transition: background .2s ease, border-color .2s ease; cursor: default;
+  }
+  .region:hover, .region.on { background: rgba(255,255,255,.09); border-color: rgba(255,107,111,.5); }
+  .region h3 { color: #fff; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .region h3 span { color: #ff6b6f; }
+  .region p { color: #c9d3e2; font-size: 15px; font-weight: 500; }
+
+  /* Branches: branch finder */
+  .branches {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(23,35,58,.07) 1px, transparent 0) 0 0 / 22px 22px,
+      linear-gradient(180deg, #f4f7fb 0%, #eef3f9 100%);
+    position: relative;
+  }
+  .branches-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; }
+  .search {
+    position: relative; width: 340px; max-width: 100%;
+  }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; padding: 15px 16px 15px 46px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: #fff; font: inherit; font-size: 15px; box-shadow: 0 10px 30px -20px rgba(23,35,58,.4);
+  }
+  .search input:focus { outline: none; border-color: var(--blue); }
+
+  .zone-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .segmented { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px; gap: 4px; box-shadow: 0 8px 24px -18px rgba(23,35,58,.4); }
+  .chip {
+    font: inherit; font-size: 14px; font-weight: 700; color: var(--slate); background: transparent;
+    border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: all .2s ease; white-space: nowrap;
+  }
+  .chip span { color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .chip:hover { color: var(--blue); }
+  .chip.on { background: var(--navy); color: #fff; }
+  .chip.on span { color: #ff8a8d; }
+  .result-count { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+  .finder { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: stretch; }
+  .branch-list {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 10px;
+    overflow-y: auto; position: relative; box-shadow: 0 30px 60px -40px rgba(23,35,58,.45);
+    scrollbar-width: thin;
+  }
+  .list-group { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 14px 12px 8px; display: flex; justify-content: space-between; }
+  .b-row {
+    width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 12px; border-radius: 14px;
+    background: none; border: 0; font: inherit; text-align: left; cursor: pointer; position: relative;
+    transition: background .15s ease;
+  }
+  .b-row:hover { background: var(--bg-alt); }
+  .b-row.on { background: #eef4fb; }
+  .b-row.on::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; background: var(--red); }
+  .mono {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none;
+    font-weight: 800; font-size: 15px; letter-spacing: .02em; color: #fff;
+  }
+  .mono.north { background: linear-gradient(135deg, #2f6fd0, var(--blue)); }
+  .mono.west { background: linear-gradient(135deg, #e2343c, var(--red)); }
+  .b-row b { display: block; color: var(--navy); font-size: 16px; }
+  .b-row small { color: var(--muted); font-size: 13px; }
+  .b-row .hq-dot { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: .1em; color: var(--red); background: #fdecec; padding: 3px 7px; border-radius: 6px; }
+  .b-row .arrow { margin-left: auto; color: #b5c0cf; transition: transform .15s ease, color .15s ease; }
+  .b-row .hq-dot + .arrow { margin-left: 8px; }
+  .b-row.on .arrow, .b-row:hover .arrow { color: var(--red); transform: translateX(3px); }
+  /* desktop: list takes the panel's height (its own length is ignored) and scrolls inside */
+  @media (min-width: 1021px) { .branch-list { contain: size; height: 100%; } }
+  .no-results { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 15px; }
+
+  .detail {
+    background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+    box-shadow: 0 40px 80px -45px rgba(23,35,58,.55);
+  }
+  .detail-top {
+    position: relative; padding: 36px 40px; min-height: 260px; overflow: hidden;
+    background: linear-gradient(120deg, #f6f9fd 0%, #e4eef9 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .detail-top::after {
+    content: ""; position: absolute; left: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,0,11,.10), transparent 70%);
+  }
+  .mini-map {
+    position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+    height: 240px; aspect-ratio: 464 / 500;
+  }
+  .mini-map img { width: 100%; height: 100%; opacity: .92; }
+  .mini-pin { position: absolute; width: 0; height: 0; transition: left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1); }
+  .mini-pin::before {
+    content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--red); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(196,0,11,.5);
+  }
+  .mini-pin::after {
+    content: ""; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid rgba(196,0,11,.55); animation: ping 2s ease-out infinite;
+  }
+  .detail-kicker { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .badge-z { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: #fff; color: var(--blue); border: 1px solid #cfdcec; }
+  .badge-z.west { color: var(--red); border-color: #f1c9cb; }
+  .badge-z.hq { background: var(--red); color: #fff; border-color: var(--red); }
+  .detail-count { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .detail-top h3 {
+    position: relative; z-index: 1; font-size: clamp(40px, 5vw, 60px); font-weight: 800; letter-spacing: -0.03em;
+    margin: 14px 0 2px; max-width: 60%;
+  }
+  .detail-top .st { position: relative; z-index: 1; color: var(--muted); font-weight: 600; font-size: 16px; }
+  .detail-body { padding: 28px 40px 32px; }
+  .addr-block { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px dashed #d6dee9; flex-wrap: wrap; }
+  .addr-block .lbl, .tile .lbl { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .addr-block p { font-size: 17px; line-height: 1.6; color: var(--ink); max-width: 460px; }
+  .btn-sm { padding: 11px 18px; font-size: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+  .tile {
+    border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 4px;
+    background: #fbfcfe; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; min-width: 0;
+  }
+  a.tile:hover, button.tile:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 14px 30px -22px rgba(11,79,156,.6); }
+  button.tile { font: inherit; text-align: left; cursor: pointer; }
+  .tile .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 10px; background: #e6eef8; color: var(--blue); }
+  .tile.t-mail .ic { background: #fdecec; color: var(--red); }
+  .tile.t-gst .ic { background: #eef1f5; color: var(--slate); }
+  .tile .val { font-weight: 700; color: var(--navy); font-size: 15.5px; overflow-wrap: anywhere; }
+  .tile .val.mono-txt { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .02em; }
+  .tile .act { font-size: 13px; font-weight: 700; color: var(--blue); margin-top: 6px; }
+  .detail-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .nav-btn { font: inherit; font-size: 14px; font-weight: 700; color: var(--slate); background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; }
+  .nav-btn:hover { color: var(--red); }
+  .nav-btn span { color: var(--muted); font-weight: 600; }
+  .swap { animation: swapIn .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes swapIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .swap { animation: none; } .mini-pin { transition: none; } .mini-pin::after { animation: none; } }
+
+  @media (max-width: 1020px) {
+    .finder { grid-template-columns: 1fr; }
+    .branch-list { display: flex; gap: 8px; overflow-x: auto; max-height: none; padding: 8px; border-radius: 16px; }
+    .list-group { display: none; }
+    .b-row { width: auto; flex: none; padding: 8px 14px 8px 8px; }
+    .b-row small, .b-row .arrow, .b-row .hq-dot { display: none; }
+    .b-row.on::before { left: 12px; right: 12px; top: auto; bottom: 2px; width: auto; height: 3px; }
+    .mono { width: 34px; height: 34px; font-size: 13px; border-radius: 9px; }
+  }
+  @media (max-width: 760px) {
+    .detail-top { padding: 28px 24px; min-height: 220px; }
+    .detail-top h3 { max-width: 100%; }
+    .mini-map { height: 170px; right: 6px; top: 40%; opacity: .45; }
+    .chip { padding: 9px 12px; font-size: 13px; }
+    .segmented { width: 100%; justify-content: space-between; }
+    .detail-body { padding: 24px; }
+    .tiles { grid-template-columns: 1fr; }
+    .search { width: 100%; }
+  }
+
+  /* Partners */
+  .partners { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .partners-inner { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; justify-content: space-between; }
+  .partners-inner p { font-weight: 700; color: var(--slate); max-width: 300px; }
+  .partner-names { display: flex; gap: 48px; flex-wrap: wrap; align-items: center; }
+  .partner-names span { font-size: 24px; font-weight: 800; color: #9aa6b8; letter-spacing: -0.02em; }
+
+  /* Contact */
+  .contact-box {
+    display: grid; grid-template-columns: 1fr 1.1fr; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(23,35,58,.4); border: 1px solid var(--line);
+  }
+  .contact-left { background: var(--red); color: #fff; padding: 56px 48px; position: relative; overflow: hidden; }
+  .contact-left::after {
+    content: ""; position: absolute; right: -60px; bottom: -60px; width: 240px; height: 240px;
+    background:
+      linear-gradient(#fff,#fff) center/30% 100% no-repeat,
+      linear-gradient(#fff,#fff) center/100% 30% no-repeat;
+    opacity: .1;
+  }
+  .contact-left h2 { color: #fff; }
+  .contact-left p { color: #ffe2e3; font-size: 17px; }
+  .contact-left .hq { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.25); }
+  .contact-left .hq b { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
+  .contact-left .hq span { font-size: 20px; font-weight: 700; }
+  form { padding: 48px; background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  form .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 10px;
+    font: inherit; font-size: 15px; color: var(--ink); background: #fbfcfe; transition: border-color .15s ease;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  textarea { resize: vertical; min-height: 110px; }
+  .form-note { font-size: 13px; color: var(--muted); align-self: center; }
+  .form-done { display: none; grid-column: 1/-1; background: #eaf6ee; color: #1f6b3a; padding: 14px 16px; border-radius: 10px; font-weight: 600; }
+
+  /* Footer */
+  footer { background: #0f1828; color: #8f9bb0; padding: 56px 0 32px; font-size: 14px; }
+  .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .foot-logo { background: #fff; padding: 12px 16px; border-radius: 12px; display: inline-block; }
+  .foot-logo img { height: 80px; width: auto; }
+  .legal { margin-top: 10px; font-size: 13px; }
+  .legal code { color: #c9d3e2; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .02em; }
+  .hq-addr li { line-height: 1.6; }
+  .foot-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .foot-cols h4 { color: #fff; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+  .foot-cols ul { list-style: none; display: grid; gap: 8px; }
+  .foot-cols a:hover { color: #fff; }
+  .foot-bottom { padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* WhatsApp */
+  .wa-ico { width: 20px; height: 20px; flex: none; }
+  .wa-inline {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 18px;
+    background: #fff; color: #128c4a; border-radius: 12px; padding: 10px 16px 10px 12px;
+    font-weight: 800; font-size: 17px; transition: transform .15s ease;
+  }
+  .wa-inline:hover { transform: translateY(-1px); }
+  .wa-inline .wa-ico { width: 30px; height: 30px; color: #25d366; }
+  .wa-inline small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .wa-foot { display: inline-flex; align-items: center; gap: 8px; }
+  .wa-foot .wa-ico { color: #25d366; width: 18px; height: 18px; }
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    display: flex; align-items: center; gap: 10px;
+    background: #25d366; color: #fff; border-radius: 999px; padding: 12px;
+    box-shadow: 0 14px 30px -10px rgba(18,140,74,.65);
+    transition: padding .2s ease, transform .2s ease;
+  }
+  .wa-float svg { width: 32px; height: 32px; flex: none; }
+  .wa-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1.25; transition: max-width .3s ease; }
+  .wa-label b { display: block; font-size: 15px; font-weight: 800; }
+  .wa-float:hover { padding-right: 20px; transform: translateY(-2px); }
+  .wa-float:hover .wa-label, .wa-float:focus-visible .wa-label { max-width: 200px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* Responsive */
+  @media (max-width: 1020px) {
+    .hero-grid, .about-grid, .infra-grid, .contact-box { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 620px; }
+    .fc-1 { left: 12px; } .fc-2 { right: 12px; }
+    .presence-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .infra-photos { position: static; }
+    .about-photo .badge { right: 16px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 760px) {
+    section { padding: 72px 0; }
+    .nav ul, .nav .btn { display: none; }
+    .menu-toggle { display: block; }
+    .nav.open ul {
+      display: grid; position: absolute; top: 80px; left: 0; right: 0; background: #fff;
+      padding: 20px 24px; gap: 16px; border-bottom: 1px solid var(--line);
+    }
+    .cards { grid-template-columns: 1fr; }
+    .region { grid-template-columns: 1fr; gap: 4px; }
+    .city b { font-size: 10.5px; }
+    .benefit-feature { flex-direction: column; align-items: flex-start; padding: 32px; }
+    form { grid-template-columns: 1fr; padding: 32px 24px; }
+    .contact-left { padding: 40px 28px; }
+    .infra-photos img { height: 280px; }
+    .float-card { display: none; }
+    .presence-kpis { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav" id="nav">
+    <a href="#top" aria-label="Novacare home"><img src="assets/logo-novacare-entero.png" alt="Novacare Healthcare Solutions Pvt. Ltd. - A unit of Entero Healthcare Solutions Ltd."></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#benefits">Why Novacare</a></li>
+      <li><a href="#infrastructure">Infrastructure</a></li>
+      <li><a href="#presence">Presence</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Institutional pharma distribution since 1991</span>
+        <h1>Drug Distribution.<br><span class="accent">As it should be.</span></h1>
+        <p class="lead">A dedicated hospital distributor for India's leading pharma companies, supplying more than 1,000 private hospitals across 13 cities with quality-controlled, leak-proof distribution.</p>
+        <div class="hero-ctas">
+          <a href="#presence" class="btn btn-red">See our network
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>1000+</strong>Private hospitals served</div>
+          <div><strong>50%+</strong>Large hospital beds in India</div>
+          <div><strong>13</strong>Cities, 11 states</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="photo"><img src="assets/warehouse-pharmacy.jpg" alt="Novacare pharmaceutical storage aisle with glass-fronted medicine cabinets and nutrition product shelves"></div>
+        <div class="float-card fc-2">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+          <div><b>Cold chain ready</b><span>Real-time temperature logging</span></div>
+        </div>
+        <div class="float-card fc-1">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><b>Zero leakage</b><span>Of special-rate products</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Novacare at a glance">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><div class="num">1991</div><p>In drug distribution, with an ethical track record spanning decades</p></div>
+      <div class="stat reveal"><div class="num">100<sup>+</sup></div><p>Years of combined healthcare experience across the management team</p></div>
+      <div class="stat reveal"><div class="num">1 Lakh</div><p>Sq. ft. of professionally designed, GWP-compliant warehousing</p></div>
+      <div class="stat reveal"><div class="num">300<sup>+</sup></div><p>Feet on street, with 50 more being added over the next 12 months</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <img src="assets/warehouse-racks.jpg" alt="Long aisle of numbered racking in a Novacare warehouse">
+        <div class="badge"><b>80%+</b><span>Coverage in cities we serve</span></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>A dedicated hospital distributor, built for pharma partners</h2>
+        <p class="lead">Novacare has been distributing medicines since 1991. We operate across 13 cities from our head office in Mumbai, and we are an authorised distributor for every major pharma company in India's top 100.</p>
+        <ul class="checklist">
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Strategic supply partner to corporate chains</b><p>Including Fortis, Aster, Narayana Health and Medanta.</p></div></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>More than half of India's large-hospital beds</b><p>We cover over 50% of beds in large hospitals (more than 100 beds).</p></div></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>GWP followed at every branch</b><p>One standard for storage and handling, wherever your products are.</p></div></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>200+ trained people</b><p>Across administration, field, warehouse and delivery.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section id="benefits" class="benefits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Key benefits</span>
+        <h2>Why pharma companies choose Novacare</h2>
+        <p class="lead">One institutional partner that protects your pricing, your product and your data.</p>
+      </div>
+      <div class="benefit-feature reveal">
+        <div class="big">25+<small>years</small></div>
+        <div>
+          <h3>A dedicated institutional distributor</h3>
+          <p>More than 25 years of strong, ethical business with hospitals. Institutions are our whole business, not a side channel.</p>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card red reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Zero leakage</h3>
+          <p>Special-rate and discounted products reach the hospitals they were priced for, and nowhere else.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Full secondary-sales visibility</h3>
+          <p>Complete, transparent data on secondary sales, hospital by hospital.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg></div>
+          <h3>One distributor, many cities</h3>
+          <p>A single partner covering 13 cities in 11 states, with uniform systems everywhere.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <h3>Product and customer analytics</h3>
+          <p>Insight into what moves, where and to whom, to sharpen your institutional strategy.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+          <h3>Quality-compliant cold chain</h3>
+          <p>Compliant warehousing and cold-chain infrastructure that protects product efficacy.</p>
+        </div>
+        <div class="card red reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M12 7v4M10 9h4"/></svg></div>
+          <h3>Deep hospital reach</h3>
+          <p>1,000+ private hospitals served today, and 80%+ coverage in the cities where we operate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFRASTRUCTURE -->
+  <section id="infrastructure">
+    <div class="wrap infra-grid">
+      <div class="infra-photos reveal">
+        <img src="assets/warehouse-pharmacy.jpg" alt="Organised medicine storage with labelled manufacturer shelving">
+        <img class="tall" src="assets/warehouse-racks.jpg" alt="Numbered warehouse racking for stock-keeping">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Infrastructure</span>
+        <h2>Robust infrastructure to ensure product quality</h2>
+        <p class="lead">Professionally designed, GWP-compliant warehouses, run on one set of systems and procedures at every branch.</p>
+        <div class="pill-row">
+          <span class="pill"><b>1 Lakh</b> sq. ft. warehousing</span>
+          <span class="pill"><b>100%</b> air conditioned</span>
+          <span class="pill"><b>Cold chain</b> at every site</span>
+        </div>
+        <div class="infra-list">
+          <div class="infra-item"><span class="n">01</span><div><h3>Best storage conditions</h3><p>Maintained for every medicine to ensure efficacy, in fully air-conditioned warehouses.</p></div></div>
+          <div class="infra-item"><span class="n">02</span><div><h3>Dedicated cold-chain areas</h3><p>Every warehouse has a designated cold-chain zone for temperature-controlled products, with real-time data loggers and temperature monitoring.</p></div></div>
+          <div class="infra-item"><span class="n">03</span><div><h3>Web-based business software</h3><p>A robust, web-based system for sales, inventory, finance and HR.</p></div></div>
+          <div class="infra-item"><span class="n">04</span><div><h3>Real-time tracking</h3><p>Every inward and outward movement of product is tracked as it happens.</p></div></div>
+          <div class="infra-item"><span class="n">05</span><div><h3>Uniform systems, error-free processes</h3><p>The same systems, procedures and invoices at all branches.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENCE -->
+  <section id="presence" class="presence">
+    <div class="wrap">
+      <div class="presence-grid">
+        <div class="map reveal" id="map" aria-label="Map of India showing Novacare's 13 cities">
+          <img src="assets/india-map.svg" alt="" aria-hidden="true">
+          <span class="city" data-r="north" style="left:31.51%;top:29.52%"><i></i><b class="r">Delhi</b></span>
+          <span class="city" data-r="north" style="left:30.91%;top:30.0%"><i></i><b class="l">Gurgaon</b></span>
+          <span class="city" data-r="north" style="left:34.25%;top:23.92%"><i></i><b class="r">Dehradun</b></span>
+          <span class="city" data-r="north" style="left:30.34%;top:22.66%"><i></i><b class="l">Panchkula</b></span>
+          <span class="city hq" data-r="west" style="left:17.05%;top:61.9%"><i></i><b class="l">Mumbai <em>HQ</em></b></span>
+          <span class="city" data-r="west" style="left:20.32%;top:63.8%"><i></i><b class="r">Pune</b></span>
+          <span class="city" data-r="north" style="left:26.77%;top:35.44%"><i></i><b class="l">Jaipur</b></span>
+          <span class="city" data-r="west" style="left:27.0%;top:49.6%"><i></i><b class="r">Indore</b></span>
+          <span class="city" data-r="west" style="left:68.75%;top:50.12%"><i></i><b class="r">Kolkata</b></span>
+          <span class="city" data-r="west" style="left:35.78%;top:67.62%"><i></i><b class="l">Hyderabad</b></span>
+          <span class="city" data-r="west" style="left:43.0%;top:70.6%"><i></i><b class="r">Vijayawada</b></span>
+          <span class="city" data-r="west" style="left:32.78%;top:82.56%"><i></i><b class="l">Bangalore</b></span>
+          <span class="city" data-r="west" style="left:41.72%;top:82.18%"><i></i><b class="r">Chennai</b></span>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Pan-India presence</span>
+          <h2>13 cities. 11 states. One standard.</h2>
+          <p class="lead">From our head office in Mumbai, we serve hospitals across every major region of India.</p>
+          <div class="presence-kpis">
+            <div><b>13</b><span>Cities</span></div>
+            <div><b>11</b><span>States</span></div>
+            <div><b>2</b><span>Zones</span></div>
+          </div>
+          <div class="regions">
+            <div class="region" data-r="north"><h3>North Zone <span>05</span></h3><p>Delhi, Gurgaon, Panchkula, Jaipur, Dehradun</p></div>
+            <div class="region" data-r="west"><h3>West Zone <span>08</span></h3><p>Mumbai (HQ), Pune, Indore, Kolkata, Hyderabad, Vijayawada, Bangalore, Chennai</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section id="branches" class="branches">
+    <div class="wrap">
+      <div class="branches-head reveal">
+        <div>
+          <span class="eyebrow">Branch network</span>
+          <h2>Find a Novacare branch</h2>
+          <p class="lead">13 branches across India. Pick a branch to see its address, contacts and GST registration.</p>
+        </div>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="branchSearch" type="search" placeholder="Search city, state, pincode or GSTIN" aria-label="Search branches">
+        </label>
+      </div>
+      <div class="zone-bar reveal">
+        <div class="segmented" role="tablist" aria-label="Filter branches by zone">
+          <button class="chip on" data-f="all">All <span>13</span></button>
+          <button class="chip" data-f="north">North Zone <span>5</span></button>
+          <button class="chip" data-f="west">West Zone <span>8</span></button>
+        </div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="finder reveal">
+        <nav class="branch-list" id="branchList" aria-label="Branches"></nav>
+        <article class="detail" id="branchDetail" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+  <!-- PARTNERS -->
+  <section class="partners" aria-label="Corporate hospital partners">
+    <div class="wrap partners-inner reveal">
+      <p>Strategic supply partner to India's leading corporate hospital chains</p>
+      <div class="partner-names">
+        <span>Fortis</span><span>Aster</span><span>Narayana Health</span><span>Medanta</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div class="contact-left">
+          <span class="eyebrow" style="color:#fff">Contact us</span>
+          <h2>Get in touch with Novacare</h2>
+          <p>Send us your enquiry and our team will get back to you.</p>
+          <div class="hq"><b>Head office</b><span>Mumbai, Maharashtra</span>
+            <p style="margin-top:6px;font-size:15px">C-12A/B/C, Kantilal Maganlal Estate, LBS Road, Bhandup (W), Mumbai – 400078<br><a href="tel:+912269366400" style="color:#fff;font-weight:700">+91 22 6936 6400</a> &middot; <a href="mailto:mumbai@novacare.in" style="color:#fff;font-weight:700">mumbai@novacare.in</a></p>
+            <a class="wa-inline" href="https://wa.me/919266027925" target="_blank" rel="noopener" aria-label="Chat on WhatsApp: +91 92660-27925"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.25-2.15a12.1 12.1 0 0 0 3.79.6h.01C22.68 27.45 28 22.09 28 15.48 28 8.87 22.68 3 16.04 3zm0 22.43h-.01c-1.18 0-2.34-.25-3.42-.73l-.25-.11-4.9 1.28 1.31-4.77-.16-.26a9.86 9.86 0 0 1-1.52-5.27c0-5.47 4.47-9.92 9.96-9.92 5.48 0 9.94 4.45 9.94 9.92s-4.46 9.86-8.95 9.86zm5.45-7.39c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg><span><small>WhatsApp</small>+91 92660-27925</span></a></div>
+        </div>
+        <form id="enquiry" novalidate>
+          <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="company">Company</label><input id="company" name="company" required autocomplete="organization"></div>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="type">I am a</label>
+            <select id="type" name="type">
+              <option>Pharma company</option>
+              <option>Hospital / hospital chain</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="full"><label for="msg">How can we help?</label><textarea id="msg" name="message"></textarea></div>
+          <button type="submit" class="btn btn-red">Send enquiry</button>
+          <span class="form-note">We reply within two working days.</span>
+          <div class="form-done" id="done">Thank you. Your enquiry has been noted and our team will contact you shortly.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="foot-logo"><img src="assets/logo-novacare-entero.png" alt="Novacare Healthcare Solutions Pvt. Ltd. - A unit of Entero Healthcare Solutions Ltd."></span>
+        <p style="margin-top:16px;max-width:340px">Dedicated institutional pharmaceutical distribution across India since 1991.</p>
+        <p class="legal">CIN: <code>U51900MH2018PTC309987</code></p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#benefits">Why Novacare</a></li><li><a href="#infrastructure">Infrastructure</a></li></ul></div>
+        <div><h4>Network</h4><ul><li><a href="#presence">Presence map</a></li><li><a href="#branches">Branch addresses</a></li><li><a href="#branches">GST details</a></li></ul></div>
+        <div><h4>Head office</h4><ul class="hq-addr"><li>C-12A/B/C, Kantilal Maganlal Estate,<br>LBS Road, Bhandup (W),<br>Mumbai – 400078</li><li><a href="tel:+912269366400">+91 22 6936 6400</a></li><li><a href="mailto:mumbai@novacare.in">mumbai@novacare.in</a></li><li><a class="wa-foot" href="https://wa.me/919266027925" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-glyph"/></svg>+91 92660-27925</a></li></ul></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="yr"></span> Novacare Healthcare Solutions Pvt. Ltd. A unit of Entero Healthcare Solutions Ltd.</span>
+      <span>CIN: U51900MH2018PTC309987</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp button -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wa-glyph" fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.25-2.15a12.1 12.1 0 0 0 3.79.6h.01C22.68 27.45 28 22.09 28 15.48 28 8.87 22.68 3 16.04 3zm0 22.43h-.01c-1.18 0-2.34-.25-3.42-.73l-.25-.11-4.9 1.28 1.31-4.77-.16-.26a9.86 9.86 0 0 1-1.52-5.27c0-5.47 4.47-9.92 9.96-9.92 5.48 0 9.94 4.45 9.94 9.92s-4.46 9.86-8.95 9.86zm5.45-7.39c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></defs></svg>
+<a class="wa-float" href="https://wa.me/919266027925" target="_blank" rel="noopener" aria-label="Chat with Novacare on WhatsApp: +91 92660-27925">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-glyph"/></svg>
+  <span class="wa-label">Chat on WhatsApp<b>+91 92660-27925</b></span>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Close mobile menu after picking a link
+  document.querySelectorAll('.nav ul a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Branch directory. Edit branch details here.
+  const BRANCHES = [
+    { city: 'Mumbai', r: 'west', state: 'Maharashtra', hq: true,
+      addr: 'C-12A/B/C, Kantilal Maganlal Estate, LBS Road, Bhandup (W), Mumbai – 400078',
+      email: ['mumbai@novacare.in'], phone: '+91 22 6936 6400', gst: '27AAGCN0847B1ZQ' },
+    { city: 'Pune', r: 'west', state: 'Maharashtra',
+      addr: 'Plot No. 98A/8, Ground Floor, Hadapsar Industrial Estate, Hadapsar, Pune, Maharashtra – 411013',
+      email: ['pune@novacare.in'], phone: '+91 98675 65637', gst: '27AAGCN0847B1ZQ' },
+    { city: 'Jaipur', r: 'north', state: 'Rajasthan',
+      addr: 'Plot No. 8-A, 1st Floor, Sharma Colony Ext., Nandpuri, 22 Godown, Jaipur, Rajasthan – 302019',
+      email: ['jaipur@novacare.in'], phone: '+91 72300 82695', gst: '08AAGCN0847B1ZQ' },
+    { city: 'Delhi', r: 'north', state: 'Delhi',
+      addr: 'A-7, 2nd Floor, Mayapuri Industrial Area, Phase-II, Tal: Hari Nagar (28), New Delhi – 110064',
+      email: ['delhi@novacare.in'], phone: '+91 88600 74107', gst: '07AAGCN0847B1ZS' },
+    { city: 'Gurgaon', r: 'north', state: 'Haryana',
+      addr: 'Khewat No. 435/560 and 812/1002, Khasra No. 678, Revenue Estate, Village Khandsa, Tehsil Kadipur, Gurugram, Haryana – 122001',
+      email: ['ggn@novacare.in'], phone: '+91 88600 74126', gst: '06AAGCN0847B1ZU' },
+    { city: 'Panchkula', r: 'north', state: 'Haryana',
+      addr: 'Plot No. 331, Ground Floor, Industrial Area, Phase-1, Panchkula, Haryana – 134109',
+      email: ['panchkula@novacare.in'], phone: '+91 81980 12100', gst: '06AAGCN0847B1ZU' },
+    { city: 'Dehradun', r: 'north', state: 'Uttarakhand',
+      addr: 'HCL Compound, Niranjanpur, Saharanpur Road, Dehradun – 248001',
+      email: ['dehradun@novacare.in'], phone: '+91 99908 89558', gst: '05AAGCN0847B1ZW' },
+    { city: 'Indore', r: 'west', state: 'Madhya Pradesh',
+      addr: 'Ground Floor, Madhav Corporate, Plot No. 4, Scheme No. 78, Atal Khel Parisar, Main Road, Near Sica School, Vijay Nagar, Indore – 452010',
+      email: ['indore@novacare.in'], phone: '+91 99260 82070', gst: '23AAGCN0847B1ZY' },
+    { city: 'Kolkata', r: 'west', state: 'West Bengal',
+      addr: '670, Uttar Panchanna Gram, Block A, 1st Floor, Paschim Chowbhaga, Kolkata – 700100',
+      email: ['kolkata@novacare.in'], phone: '+91 98307 61188', gst: '19AAGCN0847B1ZN' },
+    { city: 'Hyderabad', r: 'west', state: 'Telangana',
+      addr: 'H.No. 6-1-190/25, Near NTR Statue, Padmarao Nagar, Secunderabad – 500025',
+      email: ['hyd@novacare.in'], phone: '+91 91609 92225', gst: '36AAGCN0847B1ZR' },
+    { city: 'Vijayawada', r: 'west', state: 'Andhra Pradesh',
+      addr: 'D. No. 25-25/2, First Floor, Part A, Ice Factory Road, 5th Lane, R.R. Nagar, Kabela Center, Gollapudi, Vijayawada, Andhra Pradesh – 520012',
+      email: ['vijayawada@novacare.in'], phone: '+91 95052 73457', gst: '37AAGCN0847B1ZP' },
+    { city: 'Bangalore', r: 'west', state: 'Karnataka',
+      addr: 'No. 260/1/36/2C, Pattangere, Global Village Road, Beside Metro Cash and Carry, Bangalore – 560059',
+      email: ['bangalore@novacare.in'], phone: '+91 91672 30621', gst: '29AAGCN0847B1ZM' },
+    { city: 'Chennai', r: 'west', state: 'Tamil Nadu',
+      addr: '2nd Floor, No. 111/30, Ganesh Nagar, 1st Cross Street, Alapakkam, Chennai – 600116',
+      email: ['chennai@novacare.in'], phone: '+91 73496 45318', gst: '33AAGCN0847B1ZX' },
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = {
+    pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg>',
+    phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+    doc: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    nav: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>',
+    chev: '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+    left: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>',
+    right: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+  };
+  // Map positions come from the city markers on the presence map
+  const POS = {};
+  document.querySelectorAll('.city').forEach(c => { POS[c.querySelector('b').firstChild.textContent.trim()] = { l: c.style.left, t: c.style.top }; });
+
+  const listEl = document.getElementById('branchList');
+  const detailEl = document.getElementById('branchDetail');
+  const countEl = document.getElementById('resultCount');
+  const searchEl = document.getElementById('branchSearch');
+  const ZONE = { north: 'North Zone', west: 'West Zone' };
+  const state = { f: 'all', q: '', cur: 'Mumbai' };
+  const byCity = c => BRANCHES.find(b => b.city === c);
+  const ZORDER = () => state.f === 'all' ? ['west', 'north'] : [state.f];
+  const ordered = () => { const v = visible(); return ZORDER().flatMap(z => v.filter(b => b.r === z)); };
+  const visible = () => BRANCHES.filter(b =>
+    (state.f === 'all' || b.r === state.f) &&
+    (!state.q || [b.city, b.state, b.addr, b.gst, b.phone, ...b.email].join(' ').toLowerCase().includes(state.q)));
+
+  function renderList() {
+    const vis = ordered();
+    const changed = vis.length && !vis.some(b => b.city === state.cur);
+    if (changed) state.cur = vis[0].city;
+    countEl.textContent = vis.length === BRANCHES.length ? 'Showing all 13 branches' : `Showing ${vis.length} of 13 branches`;
+    if (!vis.length) { listEl.innerHTML = '<div class="no-results">No branch matches your search.</div>'; return; }
+    const groups = ZORDER();
+    listEl.innerHTML = groups.map(z => {
+      const rows = vis.filter(b => b.r === z);
+      if (!rows.length) return '';
+      return `<div class="list-group"><span>${ZONE[z]}</span><span>${rows.length}</span></div>` + rows.map(b => `
+        <button class="b-row${b.city === state.cur ? ' on' : ''}" data-city="${esc(b.city)}">
+          <span class="mono ${b.r}">${esc(b.city.slice(0, 2).toUpperCase())}</span>
+          <span><b>${esc(b.city)}</b><small>${esc(b.state)}</small></span>
+          ${b.hq ? '<span class="hq-dot">HQ</span>' : ''}${ic.chev}
+        </button>`).join('');
+    }).join('');
+    if (changed) renderDetail(); else renderNav();
+  }
+
+  function renderDetail() {
+    const b = byCity(state.cur);
+    const pos = POS[b.city] || { l: '50%', t: '50%' };
+    const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Novacare Healthcare Solutions, ' + b.addr);
+    const prevPin = detailEl.querySelector('.mini-pin');
+    detailEl.innerHTML = `
+      <div class="detail-top">
+        <div class="mini-map" aria-hidden="true"><img src="assets/india-map.svg" alt=""><span class="mini-pin" style="left:${prevPin ? prevPin.style.left : pos.l};top:${prevPin ? prevPin.style.top : pos.t}"></span></div>
+        <div class="detail-kicker swap">
+          ${b.hq ? '<span class="badge-z hq">Head office</span>' : ''}
+          <span class="badge-z ${b.r}">${ZONE[b.r]}</span>
+          <span class="detail-count">Branch ${String(BRANCHES.indexOf(b) + 1).padStart(2, '0')} / 13</span>
+        </div>
+        <h3 class="swap">${esc(b.city)}</h3>
+        <div class="st swap">${esc(b.state)}</div>
+      </div>
+      <div class="detail-body swap">
+        <div class="addr-block">
+          <div><div class="lbl">Address</div><p>${esc(b.addr)}</p></div>
+          <a class="btn btn-red btn-sm" href="${maps}" target="_blank" rel="noopener">${ic.nav} Get directions</a>
+        </div>
+        <div class="tiles">
+          <a class="tile" href="tel:${b.phone.replace(/\s/g, '')}"><span class="ic">${ic.phone}</span><span class="lbl">Phone</span><span class="val">${esc(b.phone)}</span><span class="act">Call branch</span></a>
+          <a class="tile t-mail" href="mailto:${esc(b.email[0])}"><span class="ic">${ic.mail}</span><span class="lbl">Email</span><span class="val">${esc(b.email[0])}</span><span class="act">Send email</span></a>
+          <button class="tile t-gst" data-copy="${esc(b.gst)}"><span class="ic">${ic.doc}</span><span class="lbl">GSTIN</span><span class="val mono-txt">${esc(b.gst)}</span><span class="act">Copy GSTIN</span></button>
+        </div>
+        <div class="detail-nav" id="detailNav"></div>
+
+      </div>`;
+    renderNav();
+    // glide the pin from the previous city to this one
+    requestAnimationFrame(() => { const p = detailEl.querySelector('.mini-pin'); p.style.left = pos.l; p.style.top = pos.t; });
+  }
+
+  function renderNav() {
+    const nav = document.getElementById('detailNav'); if (!nav) return;
+    const order = ordered().length ? ordered() : BRANCHES;
+    const i = order.findIndex(x => x.city === state.cur);
+    if (i < 0 || order.length < 2) { nav.innerHTML = ''; return; }
+    const prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
+    nav.innerHTML = `<button class="nav-btn" data-go="${esc(prev.city)}">${ic.left} <span>Previous:</span> ${esc(prev.city)}</button>
+      <button class="nav-btn" data-go="${esc(next.city)}"><span>Next:</span> ${esc(next.city)} ${ic.right}</button>`;
+  }
+  function select(city) {
+    state.cur = city;
+    renderDetail();
+    listEl.querySelectorAll('.b-row').forEach(r => r.classList.toggle('on', r.dataset.city === city));
+    const on = listEl.querySelector('.b-row.on');
+    if (on && listEl.scrollWidth > listEl.clientWidth) listEl.scrollTo({ left: on.offsetLeft - 8, behavior: 'smooth' });
+    else if (on && listEl.scrollHeight > listEl.clientHeight) listEl.scrollTo({ top: on.offsetTop - listEl.clientHeight / 2 + on.offsetHeight / 2, behavior: 'smooth' });
+  }
+  const setFilter = f => {
+    state.f = f;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+    renderList();
+  };
+
+  listEl.addEventListener('click', e => { const r = e.target.closest('.b-row'); if (r) select(r.dataset.city); });
+  detailEl.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]'); if (go) { select(go.dataset.go); return; }
+    const cp = e.target.closest('[data-copy]'); if (!cp) return;
+    const act = cp.querySelector('.act');
+    navigator.clipboard.writeText(cp.dataset.copy).then(() => { act.textContent = 'Copied!'; setTimeout(() => act.textContent = 'Copy GSTIN', 1500); });
+  });
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.f)));
+  searchEl.addEventListener('input', () => { state.q = searchEl.value.trim().toLowerCase(); renderList(); });
+  renderList(); renderDetail();
+
+  // Clicking a city on the presence map opens it in the branch finder; clicking a zone filters the finder
+  document.querySelectorAll('.city').forEach(c => c.addEventListener('click', () => {
+    searchEl.value = ''; state.q = ''; setFilter('all');
+    select(c.querySelector('b').firstChild.textContent.trim());
+    document.getElementById('branches').scrollIntoView({ behavior: 'smooth' });
+  }));
+  document.querySelectorAll('.region').forEach(r => { r.style.cursor = 'pointer'; r.addEventListener('click', () => {
+    setFilter(r.dataset.r); document.getElementById('branches').scrollIntoView({ behavior: 'smooth' });
+  }); });
+
+  // Presence map: hovering a region (or a city) highlights that region's cities
+  const map = document.getElementById('map');
+  const highlight = r => {
+    map.classList.toggle('dim', !!r);
+    map.querySelectorAll('.city').forEach(c => c.classList.toggle('on', c.dataset.r === r));
+    document.querySelectorAll('.region').forEach(g => g.classList.toggle('on', g.dataset.r === r));
+  };
+  document.querySelectorAll('.region, .city').forEach(el => {
+    el.addEventListener('mouseenter', () => highlight(el.dataset.r));
+    el.addEventListener('mouseleave', () => highlight(null));
+  });
+  // Enquiry form: front-end only. Connect to your email service or CRM before going live.
+  document.getElementById('enquiry').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const bad = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+    f.querySelectorAll('input').forEach(i => i.style.borderColor = '');
+    if (bad.length) { bad.forEach(i => i.style.borderColor = '#e0262b'); bad[0].focus(); return; }
+    document.getElementById('done').style.display = 'block';
+    f.reset();
+  });
+</script>
+</body>
+</html>
